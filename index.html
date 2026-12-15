@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGuard — Futuristic Mindful Digital Wellbeing</title>
+  <meta name="description"
+    content="Explore how FocusGuard works: local-first screen time balance, gentle per-app limits, Weekly & Monthly insights, focus windows, and zero telemetry." />
+  <link rel="icon" type="image/png" href="assets/focusguard-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="aurora-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/focusguard-logo.png" alt="FocusGuard emblem" />
+        <span>FocusGuard</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#interactive-insights">Live Demo</a>
+        <a href="#features">Capabilities</a>
+        <a href="#screenshots">Screens</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="open-pause-btn" class="icon-btn" type="button">
+          <span>3s Pause</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+          <span id="theme-icon">◐</span>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pill pill-mint"><span class="dot-live"></span>100% On-Device Architecture</span>
+            <span class="pill">Zero Internet Permission</span>
+          </div>
+          <h1>
+            Calm screen awareness, <span class="gradient-text">built for focus without guilt.</span>
+          </h1>
+          <p class="hero-lead">
+            FocusGuard quietly reads Android's local <code>UsageStatsManager</code> on-device to surface daily
+            screen balance, gentle limit reminders, focus windows with procedural soundscapes, and deep daily
+            insights—never touching a cloud server.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#interactive-insights" class="btn btn-primary">Explore Interactive Demo</a>
+            <a href="#how-it-works" class="btn btn-glass">See Architecture</a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="pill">Android 8.0+ (API 26+)</span>
+            <span class="pill">Room + WorkManager + FGS</span>
+            <span class="pill pill-coral">Zero Ads • Zero Cloud Sync</span>
+          </div>
+        </div>
+
+        <!-- Futuristic Interactive Phone Preview -->
+        <div class="hero-device-stage">
+          <div class="screen-tabs" role="tablist" aria-label="App Screen Preview">
+            <button class="screen-tab active" data-screen="today" type="button">Today</button>
+            <button class="screen-tab" data-screen="top-apps" type="button">Top Apps</button>
+            <button class="screen-tab" data-screen="limits" type="button">Limits</button>
+            <button class="screen-tab" data-screen="focus" type="button">Focus</button>
+            <button class="screen-tab" data-screen="settings" type="button">Privacy</button>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-notch" aria-hidden="true"></div>
+
+              <div class="phone-topbar">
+                <div class="phone-topbar-left">
+                  <img src="assets/focusguard-logo.png" alt="FocusGuard" />
+                  <span>FocusGuard</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="pill" style="padding:3px 9px;font-size:0.65rem;">Active</span>
+                  <div class="avatar-dot">AA</div>
+                </div>
+              </div>
+
+              <!-- View 1: Today -->
+              <div class="phone-view active" data-view="today">
+                <div style="font-size:0.74rem;color:var(--text-muted);">Good afternoon, Akhil • Dec 11</div>
+                <div class="mini-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-size:0.84rem;font-weight:700;">Screen Time Balance</span>
+                    <span class="pill" style="padding:2px 8px;font-size:0.65rem;">Target 2h</span>
+                  </div>
+                  <div class="ring-wrap">
+                    <div class="balance-ring">
+                      <div class="balance-ring-inner">
+                        <strong>1h 3m</strong>
+                        <span>52% OF TARGET</span>
+                        <small>Tap for top apps</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="two-col-mini">
+                    <div class="mini-stat">
+                      <label>Total Opens</label>
+                      <strong>48 opens</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <label>Mindful Buffer</label>
+                      <strong>56m left</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <div style="font-size:0.76rem;color:var(--text-secondary);">
+                    Steady pace today. Tap the ring anytime to inspect your most used apps.
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 2: Most Used Today Sheet -->
+              <div class="phone-view" data-view="top-apps">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:0.9rem;">Most Used Today</strong>
+                  <span class="pill" style="padding:2px 8px;font-size:0.66rem;">4 apps</span>
+                </div>
+                <div
+                  style="height:8px;border-radius:999px;background:rgba(255,255,255,0.08);display:flex;gap:2px;overflow:hidden;">
+                  <div style="width:49%;background:#8c6eff;"></div>
+                  <div style="width:27%;background:#ff7a9e;"></div>
+                  <div style="width:15%;background:#3de0b5;"></div>
+                  <div style="width:9%;background:#b7b0d6;"></div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-app-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="color:var(--accent-violet);font-weight:700;">#1</span>
+                      <div class="app-badge-icon" style="background:#536dfe;">C</div>
+                      <div><strong>Chrome Browser</strong><br /><span
+                          style="font-size:0.68rem;color:var(--text-muted);">19 opens • 49%</span></div>
+                    </div>
+                    <strong>31m</strong>
+                  </div>
+                  <div class="mini-app-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span>#2</span>
+                      <div class="app-badge-icon" style="background:#ef5350;">Y</div>
+                      <div><strong>YouTube</strong><br /><span style="font-size:0.68rem;color:var(--text-muted);">9
+                          opens • 27%</span></div>
+                    </div>
+                    <strong>17m</strong>
+                  </div>
+                  <div class="mini-app-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span>#3</span>
+                      <div class="app-badge-icon" style="background:#26a69a;">W</div>
+                      <div><strong>WhatsApp</strong><br /><span style="font-size:0.68rem;color:var(--text-muted);">14
+                          opens • 15%</span></div>
+                    </div>
+                    <strong>9m</strong>
+                  </div>
+                  <div class="mini-app-row">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span>#4</span>
+                      <div class="app-badge-icon" style="background:#7e57c2;">M</div>
+                      <div><strong>Maps</strong><br /><span style="font-size:0.68rem;color:var(--text-muted);">6 opens •
+                          9%</span></div>
+                    </div>
+                    <strong>6m</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 3: App Limits -->
+              <div class="phone-view" data-view="limits">
+                <strong style="font-size:0.9rem;">App Limits & Alerts</strong>
+                <div class="mini-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong>Instagram</strong>
+                    <span class="pill pill-coral" style="padding:2px 8px;font-size:0.64rem;">Nearing 80%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:82%;background:#ff7a9e;"></div>
+                  </div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-top:6px;">25m / 30m daily boundary • 3s
+                    pause enabled</div>
+                </div>
+                <div class="mini-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong>YouTube</strong>
+                    <span class="pill pill-mint" style="padding:2px 8px;font-size:0.64rem;">Within Balance</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:38%;"></div>
+                  </div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);margin-top:6px;">17m / 45m daily boundary •
+                    Linked: Deep Work</div>
+                </div>
+                <div class="mini-card">
+                  <div style="font-size:0.74rem;color:var(--text-secondary);">Built-in utilities (Clock, Calculator,
+                    Compass) can be excluded cleanly.</div>
+                </div>
+              </div>
+
+              <!-- View 4: Focus Window -->
+              <div class="phone-view" data-view="focus">
+                <span class="pill pill-mint" style="width:fit-content;font-size:0.68rem;"><span
+                    class="dot-live"></span>Focus Sanctuary Active</span>
+                <div class="mini-card" style="text-align:center;padding:22px 14px;">
+                  <div style="font-size:0.78rem;color:var(--text-muted);">Deep Reading Window</div>
+                  <div style="font-size:2.4rem;font-weight:700;letter-spacing:-0.03em;margin:6px 0;">24:18</div>
+                  <div style="font-size:0.74rem;color:var(--accent-mint);">Ambient Sound: Warm Rain (On-Device DSP)
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <strong style="font-size:0.8rem;">Shielded Intentions (4 apps)</strong>
+                  <p style="margin:6px 0 0;font-size:0.74rem;color:var(--text-secondary);">
+                    Ends with a calm reflection check-in and 140-char private note stored only in Room.
+                  </p>
+                </div>
+              </div>
+
+              <!-- View 5: Privacy & Export -->
+              <div class="phone-view" data-view="settings">
+                <strong style="font-size:0.9rem;">Privacy & Local Control</strong>
+                <div class="mini-card">
+                  <strong style="font-size:0.82rem;">Zero Cloud Sync</strong>
+                  <p style="margin:4px 0 0;font-size:0.74rem;color:var(--text-secondary);">No <code>INTERNET</code>
+                    permission, <code>allowBackup="false"</code>, zero third-party SDKs.</p>
+                </div>
+                <div class="mini-card" style="display:flex;flex-direction:column;gap:8px;">
+                  <div
+                    style="padding:9px 12px;border-radius:999px;background:var(--accent-violet-soft);text-align:center;font-size:0.78rem;font-weight:600;color:var(--accent-violet);">
+                    Export Data (JSON / CSV)
+                  </div>
+                  <div
+                    style="padding:9px 12px;border-radius:999px;background:var(--accent-coral-soft);text-align:center;font-size:0.78rem;font-weight:600;color:var(--accent-coral);">
+                    Delete All Local Data
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="phone-caption" class="phone-caption">
+            Today Dashboard: Track your daily target progress, total opens, and tap the ring for top apps.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture Pipeline Section -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="pill">Under the Hood</span>
+          <h2>How FocusGuard works—from raw OS events to calm guidance.</h2>
+          <p>
+            Every calculation runs inside clean, layered Android architecture on your device. Click each stage to
+            inspect the engine pipeline.
+          </p>
+        </div>
+
+        <div class="pipeline-grid reveal">
+          <button class="pipeline-node active" data-stage="0" type="button">
+            <span class="step-num">01</span>
+            <h3>UsageEvents Stream</h3>
+            <p>Queries Android <code>UsageStatsManager</code> locally for monitored apps.</p>
+          </button>
+          <button class="pipeline-node" data-stage="1" type="button">
+            <span class="step-num">02</span>
+            <h3>Session Reconciler</h3>
+            <p>Pairs foreground/background transitions into clean sessions in Room.</p>
+          </button>
+          <button class="pipeline-node" data-stage="2" type="button">
+            <span class="step-num">03</span>
+            <h3>Policy & Schedules</h3>
+            <p>Evaluates daily limits, 80% warnings, snoozes, and active windows.</p>
+          </button>
+          <button class="pipeline-node" data-stage="3" type="button">
+            <span class="step-num">04</span>
+            <h3>Mindful Intervention</h3>
+            <p>Triggers system drawer alerts, in-app banners, or a 3s breath pause.</p>
+          </button>
+        </div>
+
+        <div class="pipeline-detail reveal" id="pipeline-detail">
+          <div>
+            <h4 id="stage-title">01. UsageEvents Stream (`AndroidUsageStatsDataSource`)</h4>
+            <p id="stage-desc">
+              Every 15 seconds while the screen is interactive, FocusGuard reads local Android foreground/background
+              events for user-enabled apps—filtering out built-in utilities like Clock or Calculator.
+            </p>
+          </div>
+          <span class="pill pill-mint" id="stage-tag">Local Only • Screen-On Adaptive</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Insights Playground -->
+    <section id="interactive-insights" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="pill pill-mint">Interactive Demo</span>
+          <h2>Explore Weekly &amp; Monthly Trends—tap any day.</h2>
+          <p>
+            Switch between Weekly and Monthly views, scroll across dates using the touch-focused glass arrows, and
+            click any bar to update Micro-Habits, Hourly Rhythm, and App Engagement below.
+          </p>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="glass-card">
+            <div class="demo-controls">
+              <span class="pill" id="demo-range-pill">Dec 7 – Dec 13</span>
+              <div class="toggle-group" role="group" aria-label="Insights Range Toggle">
+                <button class="toggle-btn active" data-range="weekly" type="button">Weekly</button>
+                <button class="toggle-btn" data-range="monthly" type="button">Monthly</button>
+              </div>
+            </div>
+
+            <div class="chart-header-metrics">
+              <div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">Daily Average Time</div>
+                <div class="big-metric" id="demo-avg-time">2h 31m</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.78rem;color:var(--text-muted);">Target (2h)</div>
+                <strong style="color:var(--accent-mint);" id="demo-balance-days">4 of 7 days</strong>
+              </div>
+            </div>
+
+            <div class="chart-viewport" id="chart-viewport">
+              <div class="bars-track weekly" id="bars-track"></div>
+              <button class="glass-arrow left" id="scroll-left-btn" type="button"
+                aria-label="Scroll earlier dates">‹</button>
+              <button class="glass-arrow right" id="scroll-right-btn" type="button"
+                aria-label="Scroll later dates">›</button>
+            </div>
+
+            <div class="selected-footer">
+              <span id="selected-date-readout">Fri, Dec 11 • 1h 54m</span>
+              <span id="selected-date-status" style="color:var(--accent-mint);font-weight:600;">Within balance</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;font-size:1.12rem;">Selected Date Breakdown</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);" id="breakdown-subtitle">Micro-Habits &amp;
+                  Rhythm</span>
+              </div>
+              <span class="pill" id="breakdown-date-badge">Fri, Dec 11</span>
+            </div>
+
+            <div class="micro-grid">
+              <div class="micro-box">
+                <span>Avg Visit</span>
+                <strong id="micro-avg">1m 42s</strong>
+                <small>Per session</small>
+              </div>
+              <div class="micro-box">
+                <span>Total Opens</span>
+                <strong id="micro-opens">48</strong>
+                <small>On this day</small>
+              </div>
+              <div class="micro-box">
+                <span>Longest</span>
+                <strong id="micro-longest">24m</strong>
+                <small id="micro-longest-app">Chrome</small>
+              </div>
+            </div>
+
+            <h4 style="margin:0 0 10px;font-size:0.9rem;">Daily Hourly Rhythm</h4>
+            <div class="rhythm-list" id="rhythm-list"></div>
+
+            <h4 style="margin:18px 0 10px;font-size:0.9rem;">App Engagement</h4>
+            <div class="engagement-list" id="engagement-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Capabilities Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="pill">Core Features</span>
+          <h2>Thoughtful mechanics designed for real human attention.</h2>
+          <p>Everything needed for mindful self-regulation, built natively in Kotlin and Jetpack Compose.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">◔</div>
+            <h3>Balance Ring &amp; Top Apps Sheet</h3>
+            <p>Live foreground tracking against your daily target with an instant breakdown sheet when tapping the ring.
+            </p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">▥</div>
+            <h3>Weekly &amp; Monthly Calendar Charts</h3>
+            <p>Jump straight to any month or week, scroll 31-day bar charts with frosted glass controls, and tap dates
+              to inspect.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">◈</div>
+            <h3>Gentle Limits &amp; 3s Pause</h3>
+            <p>Customizable 80% warnings, per-app schedules, persistent gentle notifications, and an optional 3-second
+              breath reset.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">◎</div>
+            <h3>Focus Windows &amp; Soundscapes</h3>
+            <p>Run intentional focus sessions with procedurally synthesized on-device ambient audio—no streaming or
+              downloads.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">⊞</div>
+            <h3>Smart Built-In App Filtering</h3>
+            <p>Automatically skips utilitarian built-in tools like Calculator, Clock, or Compass while honoring user
+              overrides.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon">⇄</div>
+            <h3>Full Export &amp; One-Tap Wipe</h3>
+            <p>Export complete history as JSON or CSV via Android <code>FileProvider</code>, or erase all local tables
+              and media instantly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Placeholder Screenshot Gallery (Swappable with real images) -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="pill pill-coral">Visual Walkthrough</span>
+          <h2>Interface Showcase <span style="font-weight:400;color:var(--text-secondary);">(Ready for Your
+              Screenshots)</span></h2>
+          <p>
+            Clean placeholder frames are pre-wired below. Simply drop PNG screenshots into
+            <code>assets/screenshots/</code> and each mockup swaps automatically.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="shot-card reveal">
+            <div class="shot-frame" data-screenshot="assets/screenshots/today.png">
+              <img class="real-shot" alt="Today Dashboard screenshot" />
+              <div class="shot-placeholder">
+                <div class="shot-badge">01</div>
+                <strong>Today Dashboard</strong>
+                <p>Daily Screen Time Balance ring, opens, and mindful buffer.</p>
+                <code>assets/screenshots/today.png</code>
+              </div>
+            </div>
+            <div class="shot-meta">
+              <h4>Today Balance &amp; Pace</h4>
+              <p>At-a-glance status with pull-to-refresh reconciliation.</p>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <div class="shot-frame" data-screenshot="assets/screenshots/top-apps.png">
+              <img class="real-shot" alt="Most Used Today sheet screenshot" />
+              <div class="shot-placeholder">
+                <div class="shot-badge">02</div>
+                <strong>Most Used Today Sheet</strong>
+                <p>Stacked usage share bar + ranked app breakdown.</p>
+                <code>assets/screenshots/top-apps.png</code>
+              </div>
+            </div>
+            <div class="shot-meta">
+              <h4>Ring Drill-Down</h4>
+              <p>Opened directly by tapping the Screen Time Balance ring.</p>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <div class="shot-frame" data-screenshot="assets/screenshots/insights.png">
+              <img class="real-shot" alt="Insights and trends screenshot" />
+              <div class="shot-placeholder">
+                <div class="shot-badge">03</div>
+                <strong>Insights &amp; Trends</strong>
+                <p>Scrollable Monthly bars, glass arrows, and hourly rhythm.</p>
+                <code>assets/screenshots/insights.png</code>
+              </div>
+            </div>
+            <div class="shot-meta">
+              <h4>Weekly &amp; Monthly Analytics</h4>
+              <p>Calendar selector with per-day inspection below the chart.</p>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <div class="shot-frame" data-screenshot="assets/screenshots/apps-limits.png">
+              <img class="real-shot" alt="Monitored apps and limits screenshot" />
+              <div class="shot-placeholder">
+                <div class="shot-badge">04</div>
+                <strong>Apps &amp; Limit Controls</strong>
+                <p>Real app icons sorted by today's foreground usage.</p>
+                <code>assets/screenshots/apps-limits.png</code>
+              </div>
+            </div>
+            <div class="shot-meta">
+              <h4>Per-App Boundaries</h4>
+              <p>Link limits to schedules and choose gentle interventions.</p>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <div class="shot-frame" data-screenshot="assets/screenshots/focus-window.png">
+              <img class="real-shot" alt="Active focus session screenshot" />
+              <div class="shot-placeholder">
+                <div class="shot-badge">05</div>
+                <strong>Focus Window</strong>
+                <p>Timer ring, ambient soundscapes, and shielded apps list.</p>
+                <code>assets/screenshots/focus-window.png</code>
+              </div>
+            </div>
+            <div class="shot-meta">
+              <h4>Focus &amp; Reflection</h4>
+              <p>Set intentions, stay calm, and reflect after completion.</p>
+            </div>
+          </article>
+
+          <article class="shot-card reveal">
+            <div class="shot-frame" data-screenshot="assets/screenshots/settings.png">
+              <img class="real-shot" alt="Settings and privacy controls screenshot" />
+              <div class="shot-placeholder">
+                <div class="shot-badge">06</div>
+                <strong>Settings &amp; Privacy</strong>
+                <p>Permissions health, JSON export, and full local wipe.</p>
+                <code>assets/screenshots/settings.png</code>
+              </div>
+            </div>
+            <div class="shot-meta">
+              <h4>Transparency &amp; Control</h4>
+              <p>Verify permissions and manage local storage effortlessly.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Bento Grid -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="pill pill-mint">Privacy Guarantee</span>
+          <h2>Privacy enforced in the Android Manifest, not just promised.</h2>
+          <p>FocusGuard cannot transmit your data—by architectural design.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide reveal">
+            <span class="pill pill-mint">Zero Network</span>
+            <h3>No INTERNET Permission Declared</h3>
+            <p>
+              FocusGuard omits <code>android.permission.INTERNET</code> completely and sets
+              <code>android:allowBackup="false"</code>. Your usage timeline, goals, profile details, and focus
+              reflections never leave your phone—even via OS cloud backups.
+            </p>
+          </article>
+
+          <article class="bento-card bento-narrow reveal">
+            <span class="pill">Zero Tracking</span>
+            <h3>No Analytics, Ads, or Location</h3>
+            <p>
+              No third-party telemetry, no ad SDKs, and timezone-based profile city matching without requesting GPS or
+              coarse location access.
+            </p>
+          </article>
+
+          <article class="bento-card bento-third reveal">
+            <span class="pill">Room SQLite</span>
+            <h3>Structured Local Storage</h3>
+            <p>Room database + Jetpack DataStore store your daily usage and goals locally with migration safety.</p>
+          </article>
+
+          <article class="bento-card bento-third reveal">
+            <span class="pill pill-mint">FileProvider</span>
+            <h3>Portable JSON &amp; CSV Export</h3>
+            <p>Generate and share personal backups directly from Settings whenever you want a copy.</p>
+          </article>
+
+          <article class="bento-card bento-third reveal">
+            <span class="pill pill-coral">Instant Reset</span>
+            <h3>Complete Local Data Wipe</h3>
+            <p>One action clears all Room history, goals, reflections, profile avatar, and temporary export files.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="assets/focusguard-logo.png" alt="FocusGuard logo" style="width:32px;height:32px;border-radius:9px;" />
+        <div>
+          <strong>FocusGuard</strong>
+          <div style="font-size:0.8rem;color:var(--text-muted);">Local-First Android Digital Wellbeing </div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://akhilaravind.github.io/FocusGuardApk/docs/privacy-policy.html" target="_blank"
+          rel="noopener noreferrer">Privacy Policy</a>
+        <a href="mailto:akhilaravindsb@gmail.com">akhilaravindsb@gmail.com</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive 3-Second Mindful Pause Modal -->
+  <div class="modal-backdrop" id="pause-modal" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="modal-card">
+      <span class="pill pill-mint">Interactive Preview</span>
+      <h3 id="pause-title" style="margin:12px 0 6px;font-size:1.35rem;">3-Second Mindful Pause</h3>
+      <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">
+        Experience what appears when an app reaches your gentle daily limit.
+      </p>
+
+      <div class="breath-circle" id="breath-circle">3</div>
+      <div id="breath-status" style="font-size:0.95rem;font-weight:600;color:var(--accent-mint);min-height:24px;">
+        Take one steady breath...
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;">
+        <button id="restart-pause-btn" class="btn btn-primary" type="button"
+          style="padding:10px 18px;font-size:0.86rem;">
+          Restart Breath
+        </button>
+        <button id="close-pause-btn" class="btn btn-glass" type="button" style="padding:10px 18px;font-size:0.86rem;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
