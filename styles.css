@@ -138,8 +138,13 @@ body {
 }
 
 @keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(36px, 28px) scale(1.08); }
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(36px, 28px) scale(1.08);
+  }
 }
 
 .container {
@@ -484,8 +489,15 @@ body {
 }
 
 @keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .mini-card {
@@ -866,8 +878,13 @@ body {
   transform: translateY(-50%) scale(1);
 }
 
-.glass-arrow.left { left: 4px; }
-.glass-arrow.right { right: 4px; }
+.glass-arrow.left {
+  left: 4px;
+}
+
+.glass-arrow.right {
+  right: 4px;
+}
 
 .selected-footer {
   margin-top: 12px;
@@ -1025,8 +1042,7 @@ body {
 .shot-frame img.real-shot {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: none;
+  object-fit: contain;
 }
 
 .shot-frame.has-image img.real-shot {
@@ -1093,9 +1109,17 @@ body {
   gap: 18px;
 }
 
-.bento-wide { grid-column: span 7; }
-.bento-narrow { grid-column: span 5; }
-.bento-third { grid-column: span 4; }
+.bento-wide {
+  grid-column: span 7;
+}
+
+.bento-narrow {
+  grid-column: span 5;
+}
+
+.bento-third {
+  grid-column: span 4;
+}
 
 .bento-card {
   background: var(--surface-glass);
@@ -1209,6 +1233,7 @@ body {
 
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
+
   .hero-grid,
   .demo-shell {
     grid-template-columns: 1fr;
@@ -1256,6 +1281,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
